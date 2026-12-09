@@ -95,7 +95,7 @@ python test_workflow.py          # 自测
 
 ## 9. AI 使用声明
 
-- 编程 Agent（DeepSeek Harness）负责题库整理、评分程序、自测、图表与文档；
+- 编程 Agent（DeepSeek Harness）负责题库整理、评分程序、自测、图表与文档；\n- GitHub MCP 在当前 Agent 环境不可用，改用 SSH `git clone` 读取上游仓库（commit `fef9007`），未声称 MCP 调用成功；
 - 标准答案仅在整理与评分阶段由编程 Agent 读取，未提供给答题模型；
 - 模型 A（Kimi）与模型 B（豆包）的回答均由学生本人在各自网页独立操作后转述；未保留逐题截图。
 
