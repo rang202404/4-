@@ -267,7 +267,15 @@ def plot_topics(topics, model_names, metrics):
     plt.close(fig)
 
 
-def write_report(metrics, key, model_names):
+def write_report(metrics, key, model_names, per_question):
+    b_metric = next(m for m in metrics if m["model"] == "B")
+    single_model = b_metric["n_missing"] == b_metric["n_total"]
+    same_answers = all(row["model_A"] == row["model_B"] for row in per_question if row["model_B"])
+    protocol = (
+        "本次只完成模型 A（Kimi），模型 B 未测试。"
+        if single_model
+        else "两个模型使用同一题面、同一选项顺序与同一提示词，均完成 10 题。"
+    )
     lines = [
         "# MatCha 十题评测报告",
         "",
@@ -275,7 +283,7 @@ def write_report(metrics, key, model_names):
         "",
         "- 数据：MatCha（FreedomIntelligence/MatCha）官方 JSONL 与图像归档的 10 题教学子集，随机种子 42。",
         "- 题目：单图显微图像单选题，图像按 geometry 外接矩形裁剪；答案只保存在 private/。",
-        "- 协议：两个模型应使用同一题面与选项与同一提示词；本次只完成模型 A（Kimi）。",
+        f"- 协议：{protocol}",
         "",
         "## 结果",
         "",
@@ -294,9 +302,15 @@ def write_report(metrics, key, model_names):
         "",
         "## 协议说明与局限",
         "",
-        "- 本次为**单模型**测试：模型 B 未测（10 题均记为 MISSING），0% 不代表其答错，不能与模型 A 直接比较；",
-        "- 模型 A 的 10/10 来自学生转述的网页回答，未保留逐题截图；结果只代表这 10 道题；",
-        "- 10 道题每题 10 个百分点，不能据此推断模型在所有材料表征任务上的优劣；",
+    ]
+    if single_model:
+        lines.append("- 本次为**单模型**测试：模型 B 未测（10 题均记为 MISSING），0% 不代表其答错，不能与模型 A 直接比较；")
+    else:
+        lines.append("- 两个模型均完成 10 题；回答由学生本人在各自网页独立操作后转述，未保留逐题截图。")
+    if same_answers:
+        lines.append("- 两个模型的 10 题答案完全相同；无法据此区分模型差异，也不能排除题目较易或答题过程未严格隔离。")
+    lines += [
+        "- 结果只代表这 10 道题；10 道题每题 10 个百分点，不能据此推断模型在所有材料表征任务上的优劣；",
         "- 题目筛选、提示词、后端版本、训练数据污染都会影响结果；答对选项也不代表解释正确。",
     ]
     (RESULTS / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
@@ -316,7 +330,7 @@ def main() -> int:
     plot_accuracy(metrics, model_names)
     plot_topics(topics, model_names, metrics)
     write_outputs(metrics, per_question, topics, key, model_names)
-    write_report(metrics, key, model_names)
+    write_report(metrics, key, model_names, per_question)
 
     for metric in metrics:
         print(

@@ -1,13 +1,13 @@
 topic,model,n_total,n_correct,accuracy_percent
 Crystallinity Classification,A,1,1,100.0
-Crystallinity Classification,B,1,0,0.0
+Crystallinity Classification,B,1,1,100.0
 Defect Type Classification,A,2,2,100.0
-Defect Type Classification,B,2,0,0.0
+Defect Type Classification,B,2,2,100.0
 Grain/Pore Size Classification,A,1,1,100.0
-Grain/Pore Size Classification,B,1,0,0.0
+Grain/Pore Size Classification,B,1,1,100.0
 Image Content Analysis,A,1,1,100.0
-Image Content Analysis,B,1,0,0.0
+Image Content Analysis,B,1,1,100.0
 Material Classification,A,2,2,100.0
-Material Classification,B,2,0,0.0
+Material Classification,B,2,2,100.0
 Surface Microstructure Assessment,A,3,3,100.0
-Surface Microstructure Assessment,B,3,0,0.0
+Surface Microstructure Assessment,B,3,3,100.0
