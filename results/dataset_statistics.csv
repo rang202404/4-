@@ -1,0 +1,28 @@
+category,name,count
+summary,records,1261
+summary,questions,1500
+topic,Surface Microstructure Assessment,393
+topic,Image Content Analysis,244
+topic,Characterization Technique Identification,132
+topic,Phase Analysis,90
+topic,Physical and Chemical Properties Inference,89
+topic,Crystallographic Data Inference,88
+topic,Crystallinity Classification,79
+topic,Defect Type Classification,72
+topic,Material Morphology and Composition Uniformity Assessment,65
+topic,Infrared (IR) and Raman (RS) Spectral Analysis,49
+topic,Grain/Pore Size Classification,42
+topic,Material Classification,33
+topic,Mechanical Properties Analysis,25
+topic,Characterization Purpose Inference,21
+topic,Element Distribution Homogeneity Assessment,18
+topic,XRD Pattern Analysis,14
+topic,Surface Roughness Assessment,11
+topic,XPS Spectrum Analysis,11
+topic,Multiphase Interface Assessment,8
+topic,Thermal Analysis,8
+topic,Elemental Mapping Analysis,8
+image_class,microscopy,779
+image_class,graph,324
+image_class,diffraction,90
+image_class,parent,68
